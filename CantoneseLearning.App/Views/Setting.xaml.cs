@@ -62,7 +62,7 @@ public partial class Setting : ContentPage
 
                     if (res.IsSuccessful)
                     {
-                        await DisplayAlert("提示", "备份完成", "确定");
+                        await DisplayAlertAsync("提示", "备份完成", "确定");
                     }
                 }
             }
@@ -70,12 +70,12 @@ public partial class Setting : ContentPage
             {
                 LogManager.LogException(ex);
 
-                await DisplayAlert("发生错误", ex.Message, "确定");
+                await DisplayAlertAsync("发生错误", ex.Message, "确定");
             }
         }
         else
         {
-            await DisplayAlert("提示", "数据文件不存在，无法备份！", "确定");
+            await DisplayAlertAsync("提示", "数据文件不存在，无法备份！", "确定");
         }
     }
 
@@ -98,18 +98,18 @@ public partial class Setting : ContentPage
 
                 if (affectedRows > 0)
                 {
-                    await DisplayAlert("信息", "导入成功。", "确定");
+                    await DisplayAlertAsync("信息", "导入成功。", "确定");
                 }
                 else
                 {
-                    await DisplayAlert("信息", "未导入任何数据。", "确定");
+                    await DisplayAlertAsync("信息", "未导入任何数据。", "确定");
                 }
             }
             catch (Exception ex)
             {
                 LogManager.LogException(ex);
 
-                await DisplayAlert("导入失败", ex.Message, "确定");
+                await DisplayAlertAsync("导入失败", ex.Message, "确定");
             }
         }
     }
@@ -128,13 +128,13 @@ public partial class Setting : ContentPage
 
     private async void TapGestureRecognizer_ClearLogTapped(object sender, TappedEventArgs e)
     {
-        bool confirmed = await DisplayAlert("询问?", "确定要清除所有日志信息吗？", "是", "否");
+        bool confirmed = await DisplayAlertAsync("询问?", "确定要清除所有日志信息吗？", "是", "否");
 
         if (confirmed)
         {
             if (!(await PermissionHelper.CheckReadWritePermission(PermissionType.Write)))
             {
-                await DisplayAlert("提示", "无写入权限！", "确定");
+                await DisplayAlertAsync("提示", "无写入权限！", "确定");
                 return;
             }
 
@@ -149,13 +149,13 @@ public partial class Setting : ContentPage
                     file.Delete();
                 }
 
-                await DisplayAlert("信息", "清除成功。", "确定");
+                await DisplayAlertAsync("信息", "清除成功。", "确定");
             }
             catch (Exception ex)
             {
                 LogManager.LogException(ex);
 
-                await DisplayAlert("清除日志失败！", ex.Message, "确定");
+                await DisplayAlertAsync("清除日志失败！", ex.Message, "确定");
             }
         }
     }
@@ -172,7 +172,7 @@ public partial class Setting : ContentPage
 
     private async void TapGestureRecognizer_ClearMediaAccessHistoryTapped(object sender, TappedEventArgs e)
     {
-        bool confirmed = await DisplayAlert("询问?", "确定要清除媒体访问记录吗？", "是", "否");
+        bool confirmed = await DisplayAlertAsync("询问?", "确定要清除媒体访问记录吗？", "是", "否");
 
         if (confirmed)
         {
@@ -180,18 +180,18 @@ public partial class Setting : ContentPage
 
             if (affectedRows > 0)
             {
-                await DisplayAlert("信息", $"媒体访问记录已被清除。", "确定");
+                await DisplayAlertAsync("信息", $"媒体访问记录已被清除。", "确定");
             }
             else
             {
-                await DisplayAlert("信息", $"未清除任何记录。", "确定");
+                await DisplayAlertAsync("信息", $"未清除任何记录。", "确定");
             }
         }
     }
 
     private async void TapGestureRecognizer_ClearCacheTapped(object sender, TappedEventArgs e)
     {
-        bool confirmed = await DisplayAlert("询问?", "确定要清除缓存吗？", "是", "否");
+        bool confirmed = await DisplayAlertAsync("询问?", "确定要清除缓存吗？", "是", "否");
 
         if (confirmed)
         {
@@ -199,11 +199,11 @@ public partial class Setting : ContentPage
 
             if (success)
             {
-                await DisplayAlert("信息", $"缓存已被清除。", "确定");
+                await DisplayAlertAsync("信息", $"缓存已被清除。", "确定");
             }
             else
             {
-                await DisplayAlert("信息", $"清除缓存失败！", "确定");
+                await DisplayAlertAsync("信息", $"清除缓存失败！", "确定");
             }
         }
     }

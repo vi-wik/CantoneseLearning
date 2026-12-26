@@ -1,7 +1,7 @@
 using System.Windows.Input;
 using viwik.CantoneseLearning.BLL.Core;
+using viwik.CantoneseLearning.BLL.Core.Model;
 using viwik.CantoneseLearning.BLL.MAUI.Helper;
-using viwik.CantoneseLearning.Business.Model;
 
 namespace viwik.CantoneseLearning.App.Views;
 

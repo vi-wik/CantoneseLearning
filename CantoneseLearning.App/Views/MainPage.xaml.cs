@@ -30,7 +30,7 @@ namespace viwik.CantoneseLearning.App.Views
 
             if (string.IsNullOrEmpty(content))
             {
-                await DisplayAlert("提示", "请输入查询内容！", "确定");
+                await DisplayAlertAsync("提示", "请输入查询内容！", "确定");
                 return;
             }
 
@@ -42,7 +42,7 @@ namespace viwik.CantoneseLearning.App.Views
 
             if (count == 0)
             {
-                await DisplayAlert("提示", "未找到任何匹配记录！", "确定");
+                await DisplayAlertAsync("提示", "未找到任何匹配记录！", "确定");
             }
 
             foreach(var syllable in syllables)

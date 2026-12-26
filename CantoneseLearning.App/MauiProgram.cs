@@ -13,7 +13,7 @@ namespace viwik.CantoneseLearning.App
                 builder
                 .UseMauiApp<App>()
                 .UseMauiCommunityToolkit()
-                .UseMauiCommunityToolkitMediaElement()        
+                .UseMauiCommunityToolkitMediaElement(true)        
                 .UseZoftAutoCompleteEntry()
                 .ConfigureFonts(fonts =>
                 {

@@ -1,0 +1,23 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="CantoneseLearning.App/CantoneseLearning.App.csproj">
+    <Deploy Solution="Debug|Any CPU" />
+  </Project>
+  <Project Path="CantoneseLearning.BLL.Core/CantoneseLearning.BLL.Core.csproj">
+    <Platform Solution="*|ARM64" Project="ARM64" />
+  </Project>
+  <Project Path="CantoneseLearning.BLL.MAUI/CantoneseLearning.BLL.MAUI.csproj">
+    <Platform Solution="Release|ARM64" Project="ARM64" />
+  </Project>
+  <Project Path="CantoneseLearning.Data/CantoneseLearning.Data.csproj" />
+  <Project Path="CantoneseLearning.DataAccess/CantoneseLearning.DataAccess.csproj">
+    <Platform Solution="Release|x64" Project="x64" />
+  </Project>
+  <Project Path="CantoneseLearning.Model/CantoneseLearning.Model.csproj" />
+  <Project Path="CantoneseLearning.Participle/CantoneseLearning.Participle.csproj" />
+  <Project Path="CantoneseLearning.Utility/CantoneseLearning.Utility.csproj" />
+</Solution>

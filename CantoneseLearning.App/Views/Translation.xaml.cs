@@ -23,7 +23,7 @@ namespace viwik.CantoneseLearning.App.Views
 
             if (string.IsNullOrEmpty(content))
             {
-                await DisplayAlert("提示", "请输入要翻译的内容！", "确定");
+                await DisplayAlertAsync("提示", "请输入要翻译的内容！", "确定");
                 return;
             }
 

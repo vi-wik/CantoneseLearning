@@ -234,7 +234,7 @@ public partial class History : ContentPage, INotifyPropertyChanged
 
     private async void tbiClear_Clicked(object sender, EventArgs e)
     {
-        bool confirmed = await DisplayAlert("询问?", "确定要清空历史记录吗？", "是", "否");
+        bool confirmed = await DisplayAlertAsync("询问?", "确定要清空历史记录吗？", "是", "否");
 
         if (confirmed)
         {
@@ -242,7 +242,7 @@ public partial class History : ContentPage, INotifyPropertyChanged
 
             this.LoadData();
 
-            await DisplayAlert("信息", $"已删除{affectedRows}条历史记录。", "确定");
+            await DisplayAlertAsync("信息", $"已删除{affectedRows}条历史记录。", "确定");
         }
     }
 
@@ -286,12 +286,12 @@ public partial class History : ContentPage, INotifyPropertyChanged
 
         if (mediaIds.Count == 0)
         {
-            await DisplayAlert("提示", "请选择要删除的记录！", "确定");
+            await DisplayAlertAsync("提示", "请选择要删除的记录！", "确定");
             return;
         }
         else
         {
-            bool confirmed = await DisplayAlert("询问?", "确定要删除选择的历史记录吗？", "是", "否");
+            bool confirmed = await DisplayAlertAsync("询问?", "确定要删除选择的历史记录吗？", "是", "否");
 
             if (confirmed)
             {
@@ -310,7 +310,7 @@ public partial class History : ContentPage, INotifyPropertyChanged
 
                 this.SetControlStatus();
 
-                await DisplayAlert("信息", $"已删除{affectedRows}条历史记录。", "确定");
+                await DisplayAlertAsync("信息", $"已删除{affectedRows}条历史记录。", "确定");
             }
         }
     }
@@ -376,14 +376,14 @@ public partial class History : ContentPage, INotifyPropertyChanged
             }
             else
             {
-                await DisplayAlert("信息", $"删除失败！", "确定");
+                await DisplayAlertAsync("信息", $"删除失败！", "确定");
             }
         }
         catch (Exception ex)
         {
             LogManager.LogException(ex);
 
-            await DisplayAlert("错误", ex.Message, "确定");
+            await DisplayAlertAsync("错误", ex.Message, "确定");
         }
     }
 }

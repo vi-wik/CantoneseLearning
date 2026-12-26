@@ -1,6 +1,6 @@
 ﻿using viwik.CantoneseLearning.Model;
 
-namespace viwik.CantoneseLearning.Business.Model
+namespace viwik.CantoneseLearning.BLL.Core.Model
 {
     public class MediaFavoriteGroup : List<V_MediaFavorite>
     {

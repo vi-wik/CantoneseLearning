@@ -39,7 +39,7 @@ public partial class Mandarin2Cantonese : ContentPage
 
         if (string.IsNullOrEmpty(word))
         {
-            await DisplayAlert("提示", "请输入查询内容！", "确定");
+            await DisplayAlertAsync("提示", "请输入查询内容！", "确定");
             return;
         }
 
